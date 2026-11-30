@@ -1,6 +1,6 @@
 # 📊 AdminPanel — Modern React & TypeScript Admin Dashboard
 
-A clean, responsive, and modular **E-Commerce & Business Admin Dashboard** built with **React**, **TypeScript**, and **Tailwind CSS**[cite: 1, 9]. Designed to demonstrate real-world frontend architecture, interactive data visualization, theme switching, and full CRUD management workflows[cite: 1, 3, 7].
+A clean, responsive, and modular **E-Commerce & Business Admin Dashboard** built with **React**, **TypeScript**, and **Tailwind CSS**. Designed to demonstrate real-world frontend architecture, interactive data visualization, theme switching, and full CRUD management workflows.
 
 <p align="center">
   <img src="./docs/demo/live.gif" alt="Live Demo Walkthrough" width="100%" />
