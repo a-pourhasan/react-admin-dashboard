@@ -1,10 +1,14 @@
 <div align="center">
 
-# AdminPanel
+<img src="public/orbinex-logo.svg" alt="Orbinex logo" width="80" />
+
+# Orbinex
 
 ### Modern React & TypeScript Admin Dashboard
 
-A responsive e-commerce and business administration dashboard built with React, TypeScript, and Tailwind CSS.
+Your business. Connected.
+
+A modern, responsive business administration dashboard built with React, TypeScript, and Tailwind CSS.
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -26,11 +30,11 @@ A responsive e-commerce and business administration dashboard built with React, 
 
 ---
 
-![AdminPanel Dashboard](docs/screenshots/dashboard.jpg)
+![Orbinex Dashboard](docs/screenshots/dashboard.jpg)
 
 ## Overview
 
-AdminPanel is a modern frontend administration dashboard designed for e-commerce and business management.
+Orbinex is a modern frontend administration dashboard designed for e-commerce and business management.
 
 The application combines business analytics, user management, product inventory, order tracking, and account settings within a consistent and responsive interface.
 
@@ -53,7 +57,7 @@ Use the following credentials to explore the application:
 
 Explore the application interface and its key interactions.
 
-![AdminPanel Animated Demo](docs/demo/live.gif)
+![Orbinex Animated Demo](docs/demo/live.gif)
 
 ## Features
 
@@ -140,7 +144,7 @@ Explore the application interface and its key interactions.
 ### Authentication
 
 <p align="center">
-  <img src="docs/screenshots/login.jpg" alt="AdminPanel Sign In" width="80%" />
+  <img src="docs/screenshots/login.jpg" alt="Orbinex Sign In" width="80%" />
 </p>
 
 ## Tech Stack
@@ -156,7 +160,7 @@ Explore the application interface and its key interactions.
 
 ## Architecture
 
-AdminPanel follows a modular frontend approach focused on reusable components, independent application views, and separation of interface responsibilities.
+Orbinex follows a modular frontend approach focused on reusable components, independent application views, and separation of interface responsibilities.
 
 ### Application Modules
 
@@ -184,7 +188,7 @@ AdminPanel follows a modular frontend approach focused on reusable components, i
 
 ## UI & Design System
 
-AdminPanel combines Tailwind CSS and Lucide React to maintain a consistent visual identity across the application.
+Orbinex combines Tailwind CSS and Lucide React to maintain a consistent visual identity across the application.
 
 ### Interface Design
 
@@ -212,7 +216,7 @@ The interface adapts to different screen sizes through responsive layouts, flexi
 
 ## Data Visualization
 
-AdminPanel presents business performance through KPI cards and interactive charts.
+Orbinex presents business performance through KPI cards and interactive charts.
 
 | Visualization      | Purpose                                 |
 | ------------------ | --------------------------------------- |
@@ -231,7 +235,7 @@ AdminPanel presents business performance through KPI cards and interactive chart
 Make sure the following tools are installed:
 
 - Node.js compatible with the project's dependencies.
-- npm or yarn.
+- npm.
 - Git.
 
 ### Installation
@@ -285,7 +289,7 @@ docs/
 
 ## Demo Scope
 
-AdminPanel is a frontend portfolio project designed to demonstrate administration interfaces and common business management workflows.
+Orbinex is a frontend portfolio project designed to demonstrate administration interfaces and common business management workflows.
 
 The provided demo credentials are intended for exploring the application and should not be treated as production-grade authentication credentials.
 
@@ -293,7 +297,7 @@ The dashboard focuses on frontend implementation, interface interactions, respon
 
 ## Project Goals
 
-AdminPanel was developed as a frontend portfolio project to demonstrate practical software engineering skills, including:
+Orbinex was developed as a frontend portfolio project to demonstrate practical software engineering skills, including:
 
 - Modern React application development.
 - Type-safe development with TypeScript.
@@ -313,7 +317,7 @@ AdminPanel was developed as a frontend portfolio project to demonstrate practica
 
 <div align="center">
 
-### AdminPanel
+### Orbinex
 
 **Modern React & TypeScript Admin Dashboard**
 

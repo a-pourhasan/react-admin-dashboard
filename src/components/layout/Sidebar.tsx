@@ -9,6 +9,7 @@ import {
   PanelLeft,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Brand } from '@/components/Brand'
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -31,19 +32,26 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         collapsed ? 'w-[72px]' : 'w-64',
       )}
     >
-      <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
-        {!collapsed && (
-          <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-              A
-            </span>
-            <span className="font-semibold text-white">AdminPanel</span>
-          </div>
+      <div
+        className={cn(
+          'flex h-16 items-center justify-between border-b border-slate-800',
+          collapsed ? 'px-2' : 'px-4',
         )}
+      >
+        <Brand
+          size={collapsed ? 28 : 32}
+          showWordmark={!collapsed}
+          subtitle={!collapsed ? 'Business Management Dashboard' : undefined}
+          className={cn('text-white', collapsed && 'gap-0')}
+          wordmarkClassName="text-sm"
+        />
         <button
           type="button"
           onClick={onToggle}
-          className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+          className={cn(
+            'shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white',
+            collapsed && 'p-1',
+          )}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {collapsed ? <PanelLeft className="size-5" /> : <PanelLeftClose className="size-5" />}

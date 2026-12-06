@@ -3,8 +3,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { LayoutDashboard } from 'lucide-react'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '@/api/mockData'
+import { Brand } from '@/components/Brand'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { useAuthStore } from '@/store/authStore'
@@ -49,16 +49,16 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen">
       <div className="hidden flex-1 flex-col justify-between bg-slate-900 p-12 text-white lg:flex">
-        <div className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-600">
-            <LayoutDashboard className="size-6" />
-          </span>
-          <span className="text-xl font-bold">AdminPanel</span>
-        </div>
+        <Brand
+          size={40}
+          subtitle="Your business. Connected."
+          className="text-white"
+          wordmarkClassName="text-xl font-bold"
+        />
         <div>
           <h1 className="text-4xl font-bold leading-tight">Manage your business in one place</h1>
           <p className="mt-4 max-w-md text-slate-400">
-            A modern React admin dashboard built for portfolio and freelance showcases — charts,
+            A modern React and TypeScript business management dashboard — charts,
             tables, auth, and dark mode included.
           </p>
         </div>
@@ -68,9 +68,12 @@ export function LoginPage() {
       <div className="flex flex-1 items-center justify-center p-6">
         <div className="w-full max-w-md">
           <div className="mb-8 lg:hidden">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-              <LayoutDashboard className="size-6" />
-            </span>
+            <Brand
+              size={40}
+              subtitle="Your business. Connected."
+              className="text-slate-900 dark:text-slate-100"
+              wordmarkClassName="text-lg font-bold"
+            />
             <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-slate-100">Sign in</h2>
           </div>
 
