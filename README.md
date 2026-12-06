@@ -52,7 +52,7 @@ The project focuses on realistic administration workflows without requiring a ba
 
 ## Live Demo
 
-Live deployment is coming soon.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://orbinex-admin-dashboard.vercel.app/)
 
 ### Demo Account
 
