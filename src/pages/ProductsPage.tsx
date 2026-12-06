@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent } from '@/components/ui/Card'
-import { formatCurrency } from '@/lib/utils'
 import { useProductsStore } from '@/store/productsStore'
+import { useCurrency } from '@/hooks/useCurrency'
 import type { ProductStatus } from '@/types'
 
 const statusVariant: Record<ProductStatus, 'success' | 'warning' | 'danger'> = {
@@ -19,6 +19,7 @@ const statusLabel: Record<ProductStatus, string> = {
 }
 
 export function ProductsPage() {
+  const currency = useCurrency()
   const products = useProductsStore((state) => state.records)
 
   const [search, setSearch] = useState('')
@@ -87,7 +88,7 @@ export function ProductsPage() {
                 </div>
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                   <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
-                    {formatCurrency(product.price)}
+                    {currency.format(product.price)}
                   </span>
                   <span className="text-sm text-slate-500">{product.stock} in stock</span>
                 </div>

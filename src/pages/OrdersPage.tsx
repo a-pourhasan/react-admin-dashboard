@@ -1,7 +1,8 @@
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { formatCurrency, formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/utils'
 import { useOrdersStore } from '@/store/ordersStore'
+import { useCurrency } from '@/hooks/useCurrency'
 import type { OrderStatus } from '@/types'
 
 const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -12,6 +13,7 @@ const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'>
 }
 
 export function OrdersPage() {
+  const currency = useCurrency()
   const orders = useOrdersStore((state) => state.records)
 
   const totalRevenue = orders
@@ -23,7 +25,7 @@ export function OrdersPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Orders</h1>
         <p className="text-slate-500 dark:text-slate-400">
-          {orders.length} orders · {formatCurrency(totalRevenue)} total (excl. cancelled)
+          {orders.length} orders · {currency.format(totalRevenue)} total (excl. cancelled)
         </p>
       </div>
 
@@ -53,7 +55,7 @@ export function OrdersPage() {
                       <div>{order.customer}</div>
                       <div className="text-xs text-slate-500">{order.email}</div>
                     </td>
-                    <td className="px-6 py-4">{formatCurrency(order.total)}</td>
+                    <td className="px-6 py-4">{currency.format(order.total)}</td>
                     <td className="px-6 py-4">
                       <Badge variant={orderBadge[order.status]}>{order.status}</Badge>
                     </td>

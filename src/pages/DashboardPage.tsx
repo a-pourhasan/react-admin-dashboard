@@ -11,7 +11,8 @@ import { StatCard } from '@/components/StatCard'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
-import { formatCurrency, formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/utils'
+import { useCurrency } from '@/hooks/useCurrency'
 import { useOrdersStore } from '@/store/ordersStore'
 import type { OrderStatus } from '@/types'
 
@@ -23,6 +24,7 @@ const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'>
 }
 
 export function DashboardPage() {
+  const currency = useCurrency()
   const statsQuery = useQuery({ queryKey: ['dashboard-stats'], queryFn: fetchDashboardStats })
   const revenueQuery = useQuery({ queryKey: ['revenue-chart'], queryFn: fetchRevenueChart })
   const categoryQuery = useQuery({ queryKey: ['category-sales'], queryFn: fetchCategorySales })
@@ -43,7 +45,7 @@ export function DashboardPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Revenue"
-            value={formatCurrency(stats.revenue)}
+            value={currency.format(stats.revenue)}
             change={stats.revenueChange}
             icon={DollarSign}
           />
@@ -119,7 +121,7 @@ export function DashboardPage() {
                       <div>{order.customer}</div>
                       <div className="text-xs text-slate-500">{order.email}</div>
                     </td>
-                    <td className="px-6 py-4">{formatCurrency(order.total)}</td>
+                    <td className="px-6 py-4">{currency.format(order.total)}</td>
                     <td className="px-6 py-4">
                       <Badge variant={orderBadge[order.status]}>{order.status}</Badge>
                     </td>
