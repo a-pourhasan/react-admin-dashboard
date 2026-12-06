@@ -39,13 +39,14 @@ export const products: Product[] = [
 ]
 
 export const orders: Order[] = [
-  { id: 'ORD-1042', customer: 'Sarah Chen', email: 'sarah@mail.com', total: 478, status: 'completed', date: '2026-05-30' },
-  { id: 'ORD-1041', customer: 'James Wilson', email: 'james@mail.com', total: 129, status: 'shipped', date: '2026-05-29' },
-  { id: 'ORD-1040', customer: 'Maria Garcia', email: 'maria@mail.com', total: 948, status: 'processing', date: '2026-05-29' },
-  { id: 'ORD-1039', customer: 'David Kim', email: 'david@mail.com', total: 49, status: 'completed', date: '2026-05-28' },
-  { id: 'ORD-1038', customer: 'Emma Brown', email: 'emma@mail.com', total: 208, status: 'cancelled', date: '2026-05-27' },
-  { id: 'ORD-1037', customer: 'Oliver Lee', email: 'oliver@mail.com', total: 599, status: 'shipped', date: '2026-05-27' },
-  { id: 'ORD-1036', customer: 'Sophie Martin', email: 'sophie@mail.com', total: 114, status: 'completed', date: '2026-05-26' },
+  // These explicit demo mappings preserve each legacy status without treating cancellation as a refund.
+  { id: 'ORD-1042', customer: 'Sarah Chen', email: 'sarah@mail.com', total: 478, status: 'completed', date: '2026-05-30', payment: 'paid', fulfillment: 'fulfilled' },
+  { id: 'ORD-1041', customer: 'James Wilson', email: 'james@mail.com', total: 129, status: 'shipped', date: '2026-05-29', payment: 'paid', fulfillment: 'shipped' },
+  { id: 'ORD-1040', customer: 'Maria Garcia', email: 'maria@mail.com', total: 948, status: 'processing', date: '2026-05-29', payment: 'paid', fulfillment: 'processing' },
+  { id: 'ORD-1039', customer: 'David Kim', email: 'david@mail.com', total: 49, status: 'completed', date: '2026-05-28', payment: 'paid', fulfillment: 'fulfilled' },
+  { id: 'ORD-1038', customer: 'Emma Brown', email: 'emma@mail.com', total: 208, status: 'cancelled', date: '2026-05-27', payment: 'unknown', fulfillment: 'cancelled' },
+  { id: 'ORD-1037', customer: 'Oliver Lee', email: 'oliver@mail.com', total: 599, status: 'shipped', date: '2026-05-27', payment: 'paid', fulfillment: 'shipped' },
+  { id: 'ORD-1036', customer: 'Sophie Martin', email: 'sophie@mail.com', total: 114, status: 'completed', date: '2026-05-26', payment: 'paid', fulfillment: 'fulfilled' },
 ]
 
 export const dashboardStats: DashboardStats = {

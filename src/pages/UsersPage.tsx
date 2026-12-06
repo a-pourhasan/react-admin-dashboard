@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Search, Trash2 } from 'lucide-react'
-import { fetchUsers } from '@/api/client'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Modal, ModalActions } from '@/components/ui/Modal'
 import { Pagination } from '@/components/ui/Pagination'
-import { Spinner } from '@/components/ui/Spinner'
 import { formatDate } from '@/lib/utils'
+import { useUsersStore } from '@/store/usersStore'
 import type { User, UserRole, UserStatus } from '@/types'
 
 const PAGE_SIZE = 6
@@ -26,27 +24,23 @@ const statusVariant: Record<UserStatus, 'success' | 'warning' | 'danger'> = {
 }
 
 export function UsersPage() {
-  const { data: users = [], isLoading, isError } = useQuery({
-    queryKey: ['users'],
-    queryFn: fetchUsers,
-  })
+  const users = useUsersStore((state) => state.records)
+  const removeUser = useUsersStore((state) => state.remove)
 
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [deleteId, setDeleteId] = useState<string | null>(null)
-  const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set())
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim()
     return users.filter(
       (u) =>
-        !hiddenIds.has(u.id) &&
         (!q ||
           u.name.toLowerCase().includes(q) ||
           u.email.toLowerCase().includes(q) ||
           u.role.includes(q)),
     )
-  }, [users, search, hiddenIds])
+  }, [users, search])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
@@ -55,7 +49,7 @@ export function UsersPage() {
 
   const confirmDelete = () => {
     if (deleteId) {
-      setHiddenIds((prev) => new Set(prev).add(deleteId))
+      removeUser(deleteId)
       setDeleteId(null)
     }
   }
@@ -88,12 +82,7 @@ export function UsersPage() {
           </div>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
-          {isLoading ? (
-            <Spinner />
-          ) : isError ? (
-            <p className="p-6 text-red-600">Failed to load users.</p>
-          ) : (
-            <>
+          <>
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 text-slate-500 dark:border-slate-800">
@@ -143,8 +132,7 @@ export function UsersPage() {
                 </tbody>
               </table>
               <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
-            </>
-          )}
+          </>
         </CardContent>
       </Card>
 
@@ -161,8 +149,7 @@ export function UsersPage() {
         }
       >
         <p className="text-slate-600 dark:text-slate-400">
-          Are you sure you want to remove <strong>{userToDelete?.name}</strong>? This action is
-          simulated for the demo.
+          Remove <strong>{userToDelete?.name}</strong> from this browser's saved demo records?
         </p>
       </Modal>
     </div>

@@ -1,9 +1,7 @@
-import { useQuery } from '@tanstack/react-query'
-import { fetchRecentOrders } from '@/api/client'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Spinner } from '@/components/ui/Spinner'
 import { formatCurrency, formatDate } from '@/lib/utils'
+import { useOrdersStore } from '@/store/ordersStore'
 import type { OrderStatus } from '@/types'
 
 const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -14,10 +12,7 @@ const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'>
 }
 
 export function OrdersPage() {
-  const { data: orders = [], isLoading } = useQuery({
-    queryKey: ['orders'],
-    queryFn: fetchRecentOrders,
-  })
+  const orders = useOrdersStore((state) => state.records)
 
   const totalRevenue = orders
     .filter((o) => o.status !== 'cancelled')
@@ -37,10 +32,7 @@ export function OrdersPage() {
           <CardTitle>Order History</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
-          {isLoading ? (
-            <Spinner />
-          ) : (
-            <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-100 text-slate-500 dark:border-slate-800">
                   <th className="px-6 py-3 font-medium">Order ID</th>
@@ -69,8 +61,7 @@ export function OrdersPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          )}
+          </table>
         </CardContent>
       </Card>
     </div>

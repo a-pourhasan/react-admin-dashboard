@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
-import { fetchProducts } from '@/api/client'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent } from '@/components/ui/Card'
-import { Spinner } from '@/components/ui/Spinner'
 import { formatCurrency } from '@/lib/utils'
+import { useProductsStore } from '@/store/productsStore'
 import type { ProductStatus } from '@/types'
 
 const statusVariant: Record<ProductStatus, 'success' | 'warning' | 'danger'> = {
@@ -21,10 +19,7 @@ const statusLabel: Record<ProductStatus, string> = {
 }
 
 export function ProductsPage() {
-  const { data: products = [], isLoading } = useQuery({
-    queryKey: ['products'],
-    queryFn: fetchProducts,
-  })
+  const products = useProductsStore((state) => state.records)
 
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
@@ -74,10 +69,7 @@ export function ProductsPage() {
         </select>
       </div>
 
-      {isLoading ? (
-        <Spinner />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((product) => (
             <Card key={product.id} className="overflow-hidden transition-shadow hover:shadow-md">
               <CardContent className="space-y-4">
@@ -102,10 +94,9 @@ export function ProductsPage() {
               </CardContent>
             </Card>
           ))}
-        </div>
-      )}
+      </div>
 
-      {!isLoading && filtered.length === 0 && (
+      {filtered.length === 0 && (
         <p className="text-center text-slate-500">No products match your filters.</p>
       )}
     </div>
