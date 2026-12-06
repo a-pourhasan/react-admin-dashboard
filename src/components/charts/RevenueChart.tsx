@@ -8,13 +8,14 @@ import {
   YAxis,
 } from 'recharts'
 import type { RevenuePoint } from '@/types'
-import { formatCurrency } from '@/lib/utils'
+import { useCurrency } from '@/hooks/useCurrency'
 
 interface RevenueChartProps {
   data: RevenuePoint[]
 }
 
 export function RevenueChart({ data }: RevenueChartProps) {
+  const currency = useCurrency()
   return (
     <ResponsiveContainer width="100%" height={280}>
       <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -28,7 +29,7 @@ export function RevenueChart({ data }: RevenueChartProps) {
         <XAxis dataKey="month" tick={{ fontSize: 12 }} className="text-slate-500" />
         <YAxis
           tick={{ fontSize: 12 }}
-          tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+          tickFormatter={(v) => currency.formatCompact(Number(v))}
           className="text-slate-500"
         />
         <Tooltip
@@ -37,7 +38,7 @@ export function RevenueChart({ data }: RevenueChartProps) {
             border: '1px solid #e2e8f0',
             background: 'var(--tooltip-bg, #fff)',
           }}
-          formatter={(value) => [formatCurrency(Number(value)), 'Revenue']}
+          formatter={(value) => [currency.format(Number(value)), 'Revenue']}
         />
         <Area
           type="monotone"

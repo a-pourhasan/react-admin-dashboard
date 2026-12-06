@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { loginRequest } from '@/api/client'
+import { loginRequest } from '@/api/authClient'
 import type { AuthUser } from '@/types'
 
 interface AuthState {

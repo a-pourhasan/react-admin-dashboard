@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/orbinex-logo.svg" alt="Orbinex logo" width="80" />
+<img src="public/orbinex-logo.svg" alt="Orbinex Logo" width="80" />
 
 # Orbinex
 
@@ -8,14 +8,20 @@
 
 Your business. Connected.
 
-A modern, responsive business administration dashboard built with React, TypeScript, and Tailwind CSS.
+A responsive, performance-optimized business administration dashboard built with React, TypeScript, and Tailwind CSS.
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Lucide](https://img.shields.io/badge/Lucide-F56565?style=for-the-badge&logo=lucide&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Zustand](https://img.shields.io/badge/Zustand-443E38?style=for-the-badge)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-729B1B?style=for-the-badge&logo=vitest&logoColor=white)
 
 ![Status](https://img.shields.io/badge/Status-Portfolio_Project-8B5CF6?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-63_Passing-brightgreen?style=flat-square)
+![Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=flat-square)
+![ESLint](https://img.shields.io/badge/ESLint-Clean-brightgreen?style=flat-square)
 ![Responsive](https://img.shields.io/badge/Responsive-Design-success?style=flat-square)
 ![Theme](https://img.shields.io/badge/Theme-Dark%20%2F%20Light-6366F1?style=flat-square)
 
@@ -24,6 +30,8 @@ A modern, responsive business administration dashboard built with React, TypeScr
 [Features](#features) ·
 [Screenshots](#screenshots) ·
 [Tech Stack](#tech-stack) ·
+[Architecture](#architecture) ·
+[Performance](#performance-optimization) ·
 [Getting Started](#getting-started)
 
 </div>
@@ -36,9 +44,11 @@ A modern, responsive business administration dashboard built with React, TypeScr
 
 Orbinex is a modern frontend administration dashboard designed for e-commerce and business management.
 
-The application combines business analytics, user management, product inventory, order tracking, and account settings within a consistent and responsive interface.
+The application combines business performance visualization, user management, product inventory, order tracking, notification management, and persistent application preferences within a consistent and responsive interface.
 
-The project demonstrates React and TypeScript development, modular frontend architecture, interactive data visualization, theme management, and practical administration workflows.
+Built with React and TypeScript, Orbinex demonstrates modular frontend architecture, type-safe state management, reusable interface components, runtime data validation, automated testing, and performance-conscious application development.
+
+The project focuses on realistic administration workflows without requiring a backend or external services.
 
 ## Live Demo
 
@@ -61,69 +71,104 @@ Explore the application interface and its key interactions.
 
 ## Features
 
-### Dashboard & Analytics
+### Dashboard & Data Visualization
 
 - Business KPI cards for revenue, orders, customers, and products.
 - Monthly performance and trend indicators.
 - Interactive revenue area charts.
 - Category sales bar charts.
-- Business performance visualization.
+- Recent order overview.
+- Reactive currency formatting.
 - Responsive chart layouts.
 
 ### User Management
 
 - Searchable user directory.
-- User creation and deletion.
-- Paginated user listings.
+- User status filtering.
+- Sortable table columns.
+- Configurable pagination.
 - Role-based user badges.
 - Account status indicators.
-- Admin, Editor, and Viewer roles.
-- Active, Pending, and Inactive account statuses.
+- User deletion with confirmation.
+- Persistent user records.
+- Empty and no-match states.
 
 ### Product & Inventory Management
 
-- Card-based product catalog.
+- Responsive card-based product catalog.
 - Product pricing and inventory information.
 - Instant product search.
-- Category-based filtering.
+- Category and availability filtering.
+- Product sorting.
+- Configurable pagination.
 - Stock availability indicators.
-- In Stock, Low Stock, and Out of Stock statuses.
-- Responsive product grid.
+- Reactive USD and EUR price formatting.
 
 ### Order Management
 
 - Dedicated order history page.
 - Order identification and customer information.
-- Order totals and dates.
-- Color-coded order status badges.
-- Completed, Shipped, Processing, and Cancelled statuses.
+- Searchable and sortable order records.
+- Payment and fulfillment status filters.
+- Configurable pagination.
+- Order totals and timestamps.
+- Color-coded status indicators.
+- Persistent order data.
+
+### Notification Center
+
+- Dedicated notification management page.
+- Reactive unread notification counter.
+- Header notification badge.
+- All, Unread, and Read filters.
+- Mark notifications as read or unread.
+- Mark all notifications as read.
+- Individual notification deletion with confirmation.
+- Persistent notification state.
+- Distinct read and unread visual states.
+- Empty and no-match states.
 
 ### Authentication
 
 - Dedicated sign-in page.
 - Pre-filled demo credentials.
+- Validated sign-in form.
+- Simulated authentication workflow.
 - Protected dashboard routing.
-- Authentication-based application access.
+- Persistent authentication state.
+- Guest and authenticated route handling.
+- Logout functionality.
 
-### Account & System Settings
+### Settings & Preferences
 
-- Personal profile management.
-- Theme preferences.
+- Read-only profile information.
+- Editable workspace name.
+- Persistent currency preferences.
+- USD and EUR currency support.
+- Light and dark appearance settings.
 - Email notification preferences.
 - Push notification preferences.
 - Weekly report preferences.
+- Save and reset functionality.
+- Unsaved-change indicators.
+- Storage failure feedback.
 
 ### User Experience
 
 - Responsive administration layout.
 - Collapsible sidebar navigation.
-- Dark and light themes.
-- Persistent theme preferences.
+- Persistent dark and light themes.
 - Header theme switcher.
 - Consistent iconography.
-- Modular and reusable interface components.
+- Reusable interface components.
+- Accessible modal dialogs.
+- Accessible route-loading indicators.
+- Contextual feedback messages.
+- Responsive tables and product grids.
 
 ## Screenshots
+
+The screenshots and animated preview showcase an earlier version of the application. The current release includes additional features and improvements.
 
 ### Dashboard
 
@@ -149,42 +194,123 @@ Explore the application interface and its key interactions.
 
 ## Tech Stack
 
-| Technology        | Purpose                                |
-| ----------------- | -------------------------------------- |
-| React             | Frontend application development       |
-| TypeScript        | Type-safe application development      |
-| Tailwind CSS      | Responsive layouts and utility styling |
-| Lucide React      | Application icons                      |
-| Area & Bar Charts | Interactive data visualization         |
-| Git & GitHub      | Version control                        |
+| Technology            | Purpose                                      |
+| --------------------- | -------------------------------------------- |
+| React                 | Frontend application development             |
+| TypeScript            | Type-safe application development            |
+| Vite                  | Development tooling and production builds    |
+| Tailwind CSS          | Utility-first styling and responsive layouts |
+| React Router          | Application navigation and protected routes  |
+| Zustand               | State management and persistence             |
+| TanStack Query        | Asynchronous data management                 |
+| Zod                   | Runtime schema validation                    |
+| React Hook Form       | Form management                              |
+| Recharts              | Interactive data visualization               |
+| Lucide React          | Application iconography                      |
+| Vitest                | Automated testing                            |
+| React Testing Library | Component and integration testing            |
+| ESLint                | Static analysis and code quality             |
+| Git & GitHub          | Version control                              |
 
 ## Architecture
 
-Orbinex follows a modular frontend approach focused on reusable components, independent application views, and separation of interface responsibilities.
+Orbinex follows a modular frontend architecture focused on separation of concerns, reusable components, predictable state management, and maintainability.
+
+### Project Structure
+
+```text
+src/
+├── api/             # Simulated API and demo data
+├── components/      # Shared application components
+│   ├── charts/      # Data visualization components
+│   ├── data/        # Reusable data-management components
+│   ├── layout/      # Application shell and navigation
+│   └── ui/          # Reusable interface primitives
+├── hooks/           # Shared React hooks
+├── lib/             # Currency and utility functions
+├── pages/           # Application views
+├── routes/          # Routing and access control
+├── store/           # Zustand application stores
+├── test/            # Testing infrastructure
+└── types/           # TypeScript models and validation schemas
+```
 
 ### Application Modules
 
-| Module         | Responsibility                                               |
-| -------------- | ------------------------------------------------------------ |
-| Authentication | Sign-in interface and protected application access           |
-| Dashboard      | Business KPIs, revenue charts, and performance visualization |
-| Users          | User directory, roles, statuses, and management actions      |
-| Products       | Product catalog, inventory, search, and category filtering   |
-| Orders         | Order history, customer information, and status tracking     |
-| Settings       | Profile, appearance, and notification preferences            |
-| Layout         | Sidebar navigation, header, and responsive application shell |
+| Module            | Responsibility                                           |
+| ----------------- | -------------------------------------------------------- |
+| Authentication    | Simulated sign-in, logout, and protected routing         |
+| Dashboard         | Business KPIs and performance visualization              |
+| Users             | User directory, filtering, sorting, and deletion         |
+| Products          | Product catalog, pricing, and inventory presentation     |
+| Orders            | Order history, payment and fulfillment status tracking   |
+| Notifications     | Notification management and unread-state synchronization |
+| Settings          | Workspace preferences, currency, and appearance          |
+| Layout            | Sidebar, header, and responsive application shell        |
+| State Management  | Typed stores, persistence, and hydration                 |
+| Shared Components | Reusable tables, controls, dialogs, and feedback         |
 
 ### Architectural Principles
 
 - Component-based React development.
-- Type-safe development with TypeScript.
+- Type-safe TypeScript development.
 - Modular application organization.
-- Reusable interface components.
-- Separation of application views.
-- Responsive layout design.
-- Consistent styling with Tailwind CSS.
-- Centralized theme preferences.
+- Separation of interface and business state.
+- Centralized domain stores.
+- Runtime data validation.
+- Reusable presentation components.
+- Predictable state updates.
 - Protected application navigation.
+- Route-level code splitting.
+- Automated regression testing.
+
+## State Management & Persistence
+
+Orbinex uses Zustand to manage application state and persist supported data across browser sessions.
+
+### Persistent State
+
+| Domain         | Persisted Data                                     |
+| -------------- | -------------------------------------------------- |
+| Authentication | Demo authentication state                          |
+| Appearance     | Light and dark theme preferences                   |
+| Users          | User records and deletion state                    |
+| Products       | Product records                                    |
+| Orders         | Order records                                      |
+| Preferences    | Workspace, currency, and communication preferences |
+| Notifications  | Notification records and read/unread state         |
+
+### Persistence Reliability
+
+- Typed domain models.
+- Runtime schema validation with Zod.
+- Stable record identifiers.
+- Version-aware persistence.
+- Safe storage hydration.
+- Malformed-data handling.
+- Seed-data fallback.
+- Preservation of intentionally empty collections.
+- Storage-write failure feedback.
+
+Application data is stored locally in the browser. Changes are not synchronized with a backend or across devices.
+
+## Reusable Components
+
+Orbinex provides shared components and hooks for consistent record-management workflows.
+
+| Component              | Responsibility                                   |
+| ---------------------- | ------------------------------------------------ |
+| `DataTable`            | Typed and sortable record tables                 |
+| `TableToolbar`         | Search, filters, and table controls              |
+| `useTableControls`     | Search, sorting, filtering, and pagination logic |
+| `Pagination`           | Reusable pagination controls                     |
+| `Modal`                | Accessible dialogs and confirmations             |
+| `EmptyState`           | Empty collection and no-match feedback           |
+| `FeedbackMessage`      | Contextual application feedback                  |
+| `PersistenceNotice`    | Storage failure notifications                    |
+| `RouteLoadingFallback` | Accessible asynchronous route-loading feedback   |
+
+Shared components reduce duplication while maintaining consistent interaction patterns across application views.
 
 ## UI & Design System
 
@@ -197,8 +323,9 @@ Orbinex combines Tailwind CSS and Lucide React to maintain a consistent visual i
 - Reusable cards, tables, and interface controls.
 - Color-coded status indicators.
 - Responsive data visualization.
-- Consistent iconography using Lucide React.
+- Consistent iconography.
 - Adaptive sidebar navigation.
+- Accessible interaction feedback.
 
 ### Theme Management
 
@@ -206,17 +333,17 @@ The application supports both light and dark themes.
 
 - Application-wide theme switching.
 - Theme controls in the header.
-- Theme preferences in the settings page.
-- Persistent appearance preferences.
+- Appearance preferences in settings.
+- Persistent theme state.
 - Consistent styling across application views.
 
 ### Responsive Layout
 
-The interface adapts to different screen sizes through responsive layouts, flexible content grids, and collapsible navigation.
+The interface adapts to different screen sizes through responsive layouts, flexible content grids, scrollable tables, and collapsible navigation.
 
 ## Data Visualization
 
-Orbinex presents business performance through KPI cards and interactive charts.
+Orbinex uses Recharts to present business performance through interactive charts and KPI cards.
 
 | Visualization      | Purpose                                 |
 | ------------------ | --------------------------------------- |
@@ -227,6 +354,118 @@ Orbinex presents business performance through KPI cards and interactive charts.
 | Revenue Area Chart | Visualize revenue trends                |
 | Category Bar Chart | Compare sales across product categories |
 | Trend Indicators   | Display monthly performance changes     |
+
+Business metrics and historical chart data are based on simulated datasets intended for demonstration purposes.
+
+## Currency Management
+
+Orbinex supports reactive currency formatting across monetary values.
+
+| Currency  | Code |
+| --------- | ---- |
+| US Dollar | USD  |
+| Euro      | EUR  |
+
+### Implementation
+
+- USD-based canonical monetary values.
+- Reactive currency preference management.
+- Consistent monetary formatting.
+- Currency-aware revenue charts and tooltips.
+- Currency-aware product pricing.
+- Currency-aware order totals.
+- Persistent currency selection.
+
+The application uses a fixed demonstration exchange rate of `1 USD = 0.92 EUR`.
+
+Live exchange-rate services are not integrated.
+
+## Performance Optimization
+
+Orbinex uses route-based code splitting and lazy loading to reduce unnecessary initial JavaScript loading.
+
+### Optimization Strategies
+
+- Lazy-loaded application routes.
+- Asynchronous page loading.
+- Lazy-loaded authenticated application shell.
+- Accessible loading fallbacks.
+- Dashboard-specific chart loading.
+- Separation of authentication logic from business fixtures.
+- Production-optimized Vite builds.
+
+### Production Bundle Comparison
+
+| Measurement                       |    Before |     After |
+| --------------------------------- | --------: | --------: |
+| Sign-in route JavaScript          | 824.07 kB | 391.04 kB |
+| Sign-in route JavaScript (gzip)   | 247.12 kB | 122.14 kB |
+| Dashboard route JavaScript        | 824.07 kB | 747.26 kB |
+| Dashboard route JavaScript (gzip) | 247.12 kB | 225.12 kB |
+| Largest JavaScript chunk          | 824.07 kB | 374.71 kB |
+| Total generated JavaScript        | 824.07 kB | 831.30 kB |
+| Total generated JavaScript (gzip) | 247.12 kB | 257.08 kB |
+
+### Optimization Results
+
+- Approximately **52.5% less JavaScript required by the sign-in route**.
+- Approximately **50.6% reduction in gzipped sign-in JavaScript**.
+- Approximately **9.3% less JavaScript required by the dashboard route**.
+- Approximately **54.5% reduction in the largest JavaScript chunk**.
+- Largest JavaScript chunk reduced to approximately **374.71 kB**.
+
+These measurements are based on production build assets and their required route dependencies, rather than real-world network benchmarks.
+
+The optimization prioritizes initial loading efficiency. Total generated JavaScript is slightly larger due to code-splitting overhead.
+
+## Testing & Quality Assurance
+
+Orbinex includes automated tests using Vitest and React Testing Library.
+
+### Validation Results
+
+| Check                  | Result     |
+| ---------------------- | ---------- |
+| Automated Tests        | 63 passing |
+| Test Files             | 15         |
+| ESLint                 | Passed     |
+| TypeScript Compilation | Passed     |
+| Production Build       | Passed     |
+
+### Test Coverage Areas
+
+- Authentication and protected routing.
+- Authentication and theme persistence.
+- Business data stores.
+- Storage hydration and validation.
+- Storage failure handling.
+- Currency conversion and formatting.
+- Persistent application preferences.
+- Shared table controls.
+- Search, sorting, filtering, and pagination.
+- Accessible modal behavior.
+- Notification management.
+- Notification badge synchronization.
+- Accessible route-loading feedback.
+- Application feature regression tests.
+
+### Run Automated Tests
+
+```bash
+npm run test:run
+```
+
+### Run Static Analysis
+
+```bash
+npm run lint
+```
+
+### Verify Production Build
+
+```bash
+npm run build
+```
 
 ## Getting Started
 
@@ -240,34 +479,71 @@ Make sure the following tools are installed:
 
 ### Installation
 
-1. Clone the repository:
+Clone the repository:
 
-   ```bash
-   git clone https://github.com/a-pourhasan/react-admin-dashboard.git
-   ```
+```bash
+git clone https://github.com/a-pourhasan/react-admin-dashboard.git
+```
 
-2. Navigate to the project directory:
+Navigate to the project directory:
 
-   ```bash
-   cd react-admin-dashboard
-   ```
+```bash
+cd react-admin-dashboard
+```
 
-3. Install dependencies:
+Install dependencies:
 
-   ```bash
-   npm install
-   ```
+```bash
+npm ci
+```
 
-4. Start the development server using the development script defined in `package.json`.
+Start the development server:
 
-5. Open the local application URL displayed in your terminal.
+```bash
+npm run dev
+```
 
-6. Sign in using the demo credentials:
+Open the local application URL displayed in your terminal.
 
-   ```text
-   Email: demo@admin.com
-   Password: admin123
-   ```
+Sign in using the demo credentials:
+
+```text
+Email: demo@admin.com
+Password: admin123
+```
+
+No backend services or environment variables are required.
+
+## Available Scripts
+
+| Command            | Description                                          |
+| ------------------ | ---------------------------------------------------- |
+| `npm run dev`      | Start the development server                         |
+| `npm run build`    | Compile TypeScript and generate the production build |
+| `npm run preview`  | Preview the production build locally                 |
+| `npm run lint`     | Run ESLint                                           |
+| `npm run test`     | Run tests in watch mode                              |
+| `npm run test:run` | Run the automated test suite                         |
+
+## Deployment
+
+Orbinex is configured for static deployment on Vercel.
+
+| Configuration         | Value                     |
+| --------------------- | ------------------------- |
+| Framework Preset      | Vite                      |
+| Root Directory        | Repository root           |
+| Build Command         | `npm run build`           |
+| Output Directory      | `dist`                    |
+| Environment Variables | Not required              |
+| Routing               | SPA rewrite configuration |
+
+To preview the production build locally:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Documentation & Media
 
@@ -278,8 +554,8 @@ docs/
 ├── demo/
 │   └── live.gif
 └── screenshots/
-    ├── dashboard.jpg
     ├── dashboard-light.jpg
+    ├── dashboard.jpg
     ├── login.jpg
     ├── orders.jpg
     ├── products.jpg
@@ -287,13 +563,29 @@ docs/
     └── users.jpg
 ```
 
-## Demo Scope
+## Demo Scope & Limitations
 
-Orbinex is a frontend portfolio project designed to demonstrate administration interfaces and common business management workflows.
+Orbinex is a frontend portfolio project designed to demonstrate modern administration interfaces and common business management workflows.
 
-The provided demo credentials are intended for exploring the application and should not be treated as production-grade authentication credentials.
+The application intentionally operates without a production backend.
 
-The dashboard focuses on frontend implementation, interface interactions, responsive design, and business data presentation.
+### Current Limitations
+
+- Authentication is simulated and does not provide production-grade security.
+- User roles are demonstration attributes rather than enforced backend permissions.
+- User management supports browsing and deletion, not full CRUD.
+- Product inventory and order management use simulated records and do not provide full CRUD workflows.
+- Profile information is read-only.
+- Application data is stored locally in the browser.
+- Data is not synchronized across users or devices.
+- Notifications are simulated.
+- Email and push preferences do not trigger real message delivery.
+- Weekly report preferences do not schedule real reports.
+- Currency conversion uses a fixed demonstration exchange rate.
+- Business metrics are based on demonstration datasets.
+- No real payment processing or external business integrations are provided.
+
+The provided demo credentials are intended exclusively for exploring the application.
 
 ## Project Goals
 
@@ -302,24 +594,30 @@ Orbinex was developed as a frontend portfolio project to demonstrate practical s
 - Modern React application development.
 - Type-safe development with TypeScript.
 - Modular frontend architecture.
+- Predictable state management.
+- Runtime data validation.
+- Persistent application state.
 - Reusable UI components.
 - Responsive interface design.
-- Administration dashboard development.
 - Interactive data visualization.
-- User management workflows.
-- Product inventory management.
-- Order tracking interfaces.
-- Authentication interfaces and protected routing.
-- Theme management.
+- Administration dashboard development.
+- Accessible user interactions.
+- Automated component and integration testing.
+- Production bundle optimization.
+- Static deployment readiness.
 - Professional project documentation.
 
 ---
 
 <div align="center">
 
+<img src="public/orbinex-logo.svg" alt="Orbinex Logo" width="48" />
+
 ### Orbinex
 
 **Modern React & TypeScript Admin Dashboard**
+
+Your business. Connected.
 
 Built with React, TypeScript, and Tailwind CSS.
 

@@ -3,7 +3,6 @@ import { DollarSign, Package, ShoppingCart, Users } from 'lucide-react'
 import {
   fetchCategorySales,
   fetchDashboardStats,
-  fetchRecentOrders,
   fetchRevenueChart,
 } from '@/api/client'
 import { CategoryChart } from '@/components/charts/CategoryChart'
@@ -12,7 +11,9 @@ import { StatCard } from '@/components/StatCard'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
-import { formatCurrency, formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/utils'
+import { useCurrency } from '@/hooks/useCurrency'
+import { useOrdersStore } from '@/store/ordersStore'
 import type { OrderStatus } from '@/types'
 
 const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'> = {
@@ -23,10 +24,11 @@ const orderBadge: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info'>
 }
 
 export function DashboardPage() {
+  const currency = useCurrency()
   const statsQuery = useQuery({ queryKey: ['dashboard-stats'], queryFn: fetchDashboardStats })
   const revenueQuery = useQuery({ queryKey: ['revenue-chart'], queryFn: fetchRevenueChart })
   const categoryQuery = useQuery({ queryKey: ['category-sales'], queryFn: fetchCategorySales })
-  const ordersQuery = useQuery({ queryKey: ['recent-orders'], queryFn: fetchRecentOrders })
+  const recentOrders = useOrdersStore((state) => state.records)
 
   const stats = statsQuery.data
 
@@ -43,7 +45,7 @@ export function DashboardPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Revenue"
-            value={formatCurrency(stats.revenue)}
+            value={currency.format(stats.revenue)}
             change={stats.revenueChange}
             icon={DollarSign}
           />
@@ -96,10 +98,7 @@ export function DashboardPage() {
           <CardTitle>Recent Orders</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
-          {ordersQuery.isLoading ? (
-            <Spinner />
-          ) : (
-            <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-100 text-slate-500 dark:border-slate-800 dark:text-slate-400">
                   <th className="px-6 py-3 font-medium">Order</th>
@@ -110,7 +109,7 @@ export function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {ordersQuery.data?.map((order) => (
+                {recentOrders.map((order) => (
                   <tr
                     key={order.id}
                     className="border-b border-slate-50 last:border-0 dark:border-slate-800/50"
@@ -122,7 +121,7 @@ export function DashboardPage() {
                       <div>{order.customer}</div>
                       <div className="text-xs text-slate-500">{order.email}</div>
                     </td>
-                    <td className="px-6 py-4">{formatCurrency(order.total)}</td>
+                    <td className="px-6 py-4">{currency.format(order.total)}</td>
                     <td className="px-6 py-4">
                       <Badge variant={orderBadge[order.status]}>{order.status}</Badge>
                     </td>
@@ -130,8 +129,7 @@ export function DashboardPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          )}
+          </table>
         </CardContent>
       </Card>
     </div>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import { Header } from './Header'
+import { PersistenceNotice } from './PersistenceNotice'
 import { Sidebar } from './Sidebar'
 
 export function DashboardLayout() {
@@ -31,6 +32,7 @@ export function DashboardLayout() {
           onMenuClick={() => setMobileOpen(true)}
           sidebarCollapsed={collapsed}
         />
+        <PersistenceNotice />
         <main className="flex-1 p-4 lg:p-6">
           <Outlet />
         </main>

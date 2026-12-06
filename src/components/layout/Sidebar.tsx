@@ -5,6 +5,7 @@ import {
   Settings,
   ShoppingCart,
   Users,
+  Bell,
   PanelLeftClose,
   PanelLeft,
 } from 'lucide-react'
@@ -16,6 +17,7 @@ const navItems = [
   { to: '/users', label: 'Users', icon: Users },
   { to: '/products', label: 'Products', icon: Package },
   { to: '/orders', label: 'Orders', icon: ShoppingCart },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
