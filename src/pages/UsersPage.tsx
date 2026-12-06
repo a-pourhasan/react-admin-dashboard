@@ -3,7 +3,6 @@ import { Trash2 } from 'lucide-react'
 import { DataTable, type DataTableAction, type DataTableColumn } from '@/components/data/DataTable'
 import { TableToolbar } from '@/components/data/TableToolbar'
 import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { FeedbackMessage } from '@/components/ui/FeedbackMessage'
@@ -82,7 +81,6 @@ export function UsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div><h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Users</h1><p className="text-slate-500 dark:text-slate-400">Manage team members and permissions</p></div>
-        <Button className="shrink-0">+ Add User</Button>
       </div>
       <Card>
         <CardHeader className="space-y-3">

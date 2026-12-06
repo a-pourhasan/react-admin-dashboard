@@ -6,6 +6,7 @@ import { EmptyState } from './EmptyState'
 import { PersistenceNotice } from '@/components/layout/PersistenceNotice'
 import { Modal, ModalActions } from './Modal'
 import { useUsersStore } from '@/store/usersStore'
+import { useNotificationStore } from '@/store/notificationStore'
 
 function ModalHarness({ onConfirm = vi.fn() }: { onConfirm?: () => void }) {
   const [open, setOpen] = useState(false)
@@ -50,8 +51,10 @@ describe('shared dialog and feedback', () => {
 
   it('announces browser persistence failures through the existing shared notice', () => {
     useUsersStore.setState({ persistenceError: 'Saved user changes could not be written.' })
+    useNotificationStore.setState({ persistenceError: 'Saved notifications could not be written.' })
     render(<PersistenceNotice />)
     expect(screen.getByRole('status')).toHaveTextContent('Saved user changes could not be written.')
+    expect(screen.getByRole('status')).toHaveTextContent('Saved notifications could not be written.')
   })
 
   it('closes the modal when the backdrop is clicked', () => {

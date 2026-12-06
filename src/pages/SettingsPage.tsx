@@ -83,10 +83,11 @@ export function SettingsPage() {
             </div>
             <div className="space-y-3">
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Communication preferences</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">These preferences are stored for this frontend demo only; the app does not send emails, deliver browser push alerts, or schedule reports.</p>
               {([
-                ['orderEmails', 'Order email updates', 'Receive order updates by email'],
-                ['pushNotifications', 'Push notifications', 'Browser alerts for new orders'],
-                ['weeklySummary', 'Weekly report', 'Summary every Monday morning'],
+                ['orderEmails', 'Order email updates', 'Demo preference only; no email is sent.'],
+                ['pushNotifications', 'Push notifications', 'Demo preference only; no browser alert is delivered.'],
+                ['weeklySummary', 'Weekly report', 'Demo preference only; no report is scheduled.'],
               ] as const).map(([name, label, description]) => (
                 <label key={name} className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-slate-100 p-4 dark:border-slate-800">
                   <span>

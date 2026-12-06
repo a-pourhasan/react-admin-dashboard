@@ -6,6 +6,8 @@ import { orders } from '@/api/mockData'
 import { products } from '@/api/mockData'
 import { useAuthStore } from '@/store/authStore'
 import { useOrdersStore } from '@/store/ordersStore'
+import { notifications } from '@/api/mockData'
+import { useNotificationStore } from '@/store/notificationStore'
 import { useProductsStore } from '@/store/productsStore'
 import { DEFAULT_PREFERENCES, usePreferencesStore } from '@/store/preferencesStore'
 import { useThemeStore } from '@/store/themeStore'
@@ -22,6 +24,7 @@ function resetBrowserAndStores() {
   useProductsStore.setState({ records: products, persistenceError: null })
   usePreferencesStore.setState({ preferences: DEFAULT_PREFERENCES, persistenceError: null })
   useOrdersStore.setState({ records: orders, persistenceError: null })
+  useNotificationStore.setState({ notifications, persistenceError: null })
 
   useAuthStore.persist.clearStorage()
   useThemeStore.persist.clearStorage()
@@ -29,6 +32,7 @@ function resetBrowserAndStores() {
   useProductsStore.persist.clearStorage()
   usePreferencesStore.persist.clearStorage()
   useOrdersStore.persist.clearStorage()
+  useNotificationStore.persist.clearStorage()
   document.documentElement.classList.remove('dark')
 }
 

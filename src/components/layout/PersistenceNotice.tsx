@@ -1,12 +1,14 @@
 import { useOrdersStore } from '@/store/ordersStore'
 import { useProductsStore } from '@/store/productsStore'
 import { useUsersStore } from '@/store/usersStore'
+import { useNotificationStore } from '@/store/notificationStore'
 
 export function PersistenceNotice() {
   const userError = useUsersStore((state) => state.persistenceError)
   const productError = useProductsStore((state) => state.persistenceError)
   const orderError = useOrdersStore((state) => state.persistenceError)
-  const messages = [...new Set([userError, productError, orderError].filter(Boolean))]
+  const notificationError = useNotificationStore((state) => state.persistenceError)
+  const messages = [...new Set([userError, productError, orderError, notificationError].filter(Boolean))]
 
   if (messages.length === 0) return null
 

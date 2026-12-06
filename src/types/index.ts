@@ -4,6 +4,16 @@ export type ProductStatus = 'in_stock' | 'low_stock' | 'out_of_stock'
 export type OrderStatus = 'completed' | 'processing' | 'cancelled' | 'shipped'
 export type PaymentStatus = 'paid' | 'pending' | 'refunded' | 'unknown'
 export type FulfillmentStatus = 'processing' | 'fulfilled' | 'shipped' | 'cancelled' | 'unknown'
+export type NotificationCategory = 'orders' | 'inventory' | 'system'
+
+export interface AppNotification {
+  id: string
+  title: string
+  description: string
+  createdAt: string
+  category: NotificationCategory
+  read: boolean
+}
 
 export interface User {
   id: string

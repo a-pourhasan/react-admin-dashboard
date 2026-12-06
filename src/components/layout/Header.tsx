@@ -2,6 +2,7 @@ import { LogOut, Menu, Moon, Sun, Bell } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
 import { useThemeStore } from '@/store/themeStore'
+import { selectUnreadNotificationCount, useNotificationStore } from '@/store/notificationStore'
 import { Button } from '../ui/Button'
 
 interface HeaderProps {
@@ -13,6 +14,7 @@ export function Header({ onMenuClick, sidebarCollapsed }: HeaderProps) {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
   const { theme, toggleTheme } = useThemeStore()
+  const unreadCount = useNotificationStore(selectUnreadNotificationCount)
   const navigate = useNavigate()
 
   const handleLogout = () => {
@@ -40,11 +42,12 @@ export function Header({ onMenuClick, sidebarCollapsed }: HeaderProps) {
       <div className="flex items-center gap-2">
         <button
           type="button"
+          onClick={() => navigate('/notifications')}
           className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-          aria-label="Notifications"
+          aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
         >
           <Bell className="size-5" />
-          <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-red-500" />
+          {unreadCount > 0 && <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] font-semibold leading-4 text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
         </button>
         <button
           type="button"

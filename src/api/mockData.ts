@@ -2,6 +2,7 @@ import type {
   CategorySale,
   DashboardStats,
   Order,
+  AppNotification,
   Product,
   RevenuePoint,
   User,
@@ -23,6 +24,14 @@ export const users: User[] = [
   { id: '10', name: 'Noah Davis', email: 'noah@acme.io', role: 'viewer', status: 'pending', joinedAt: '2026-01-20', avatar: 'ND' },
   { id: '11', name: 'Isabella White', email: 'isabella@acme.io', role: 'editor', status: 'active', joinedAt: '2025-04-17', avatar: 'IW' },
   { id: '12', name: 'Ethan Moore', email: 'ethan@acme.io', role: 'viewer', status: 'active', joinedAt: '2025-10-03', avatar: 'EM' },
+]
+
+export const notifications: AppNotification[] = [
+  { id: 'notification-order-1043', title: 'New order received', description: 'Sophie Moore placed order ORD-1043.', createdAt: '2026-12-06T15:42:00.000Z', category: 'orders', read: false },
+  { id: 'notification-stock-01', title: 'Low stock alert', description: 'Monitor Light Bar has 8 units remaining.', createdAt: '2026-12-06T11:18:00.000Z', category: 'inventory', read: false },
+  { id: 'notification-order-1042', title: 'Order fulfilled', description: 'Order ORD-1042 for Sarah Chen has been fulfilled.', createdAt: '2026-12-05T16:05:00.000Z', category: 'orders', read: false },
+  { id: 'notification-report-01', title: 'Weekly report ready', description: 'Your weekly workspace summary is available in this demo.', createdAt: '2026-12-04T09:00:00.000Z', category: 'system', read: true },
+  { id: 'notification-account-01', title: 'Workspace preferences saved', description: 'Your Orbinex display preferences were updated in this browser.', createdAt: '2026-12-02T13:30:00.000Z', category: 'system', read: true },
 ]
 
 export const products: Product[] = [

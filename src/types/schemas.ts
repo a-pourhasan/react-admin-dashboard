@@ -41,3 +41,12 @@ export const orderSchema = z.object({
 })
 
 export const legacyOrderSchema = orderSchema.omit({ payment: true, fulfillment: true })
+
+export const notificationSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  createdAt: z.iso.datetime(),
+  category: z.enum(['orders', 'inventory', 'system']),
+  read: z.boolean(),
+})
