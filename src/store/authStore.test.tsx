@@ -51,7 +51,9 @@ describe('existing auth and theme persistence', () => {
 
     useThemeStore.persist.clearStorage()
     localStorage.setItem('admin-theme', savedTheme!)
-    act(() => useThemeStore.persist.rehydrate())
+    await act(async () => {
+      await useThemeStore.persist.rehydrate()
+    })
     expect(useThemeStore.getState().theme).toBe('dark')
     expect(document.documentElement).toHaveClass('dark')
   })
