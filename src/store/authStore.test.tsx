@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { Header } from '@/components/layout/Header'
-import { DEMO_EMAIL, DEMO_PASSWORD } from '@/api/mockData'
+import { DEMO_EMAIL, DEMO_PASSWORD } from '@/api/demoAuth'
 import { useAuthStore } from './authStore'
 import { useThemeStore } from './themeStore'
 

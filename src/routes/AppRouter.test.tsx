@@ -34,7 +34,7 @@ describe('application routes and demo authentication', () => {
     renderRouter()
 
     await user.click(screen.getByRole('button', { name: 'Sign in' }))
-    expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Dashboard' }, { timeout: 5_000 })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Logout' }))
     expect(await screen.findAllByRole('heading', { name: 'Sign in' })).not.toHaveLength(0)

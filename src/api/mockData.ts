@@ -8,9 +8,6 @@ import type {
   User,
 } from '@/types'
 
-export const DEMO_EMAIL = 'demo@admin.com'
-export const DEMO_PASSWORD = 'admin123'
-
 export const users: User[] = [
   { id: '1', name: 'Sarah Chen', email: 'sarah@acme.io', role: 'admin', status: 'active', joinedAt: '2024-01-15', avatar: 'SC' },
   { id: '2', name: 'James Wilson', email: 'james@acme.io', role: 'editor', status: 'active', joinedAt: '2024-03-22', avatar: 'JW' },
