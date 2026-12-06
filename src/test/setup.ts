@@ -1,0 +1,36 @@
+import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/react'
+import { afterEach, beforeEach } from 'vitest'
+import { users } from '@/api/mockData'
+import { orders } from '@/api/mockData'
+import { products } from '@/api/mockData'
+import { useAuthStore } from '@/store/authStore'
+import { useOrdersStore } from '@/store/ordersStore'
+import { useProductsStore } from '@/store/productsStore'
+import { useThemeStore } from '@/store/themeStore'
+import { useUsersStore } from '@/store/usersStore'
+
+function resetBrowserAndStores() {
+  localStorage.clear()
+  sessionStorage.clear()
+  window.history.replaceState({}, '', '/')
+
+  useAuthStore.setState({ user: null, isLoading: false, error: null })
+  useThemeStore.setState({ theme: 'light' })
+  useUsersStore.setState({ records: users, persistenceError: null })
+  useProductsStore.setState({ records: products, persistenceError: null })
+  useOrdersStore.setState({ records: orders, persistenceError: null })
+
+  useAuthStore.persist.clearStorage()
+  useThemeStore.persist.clearStorage()
+  useUsersStore.persist.clearStorage()
+  useProductsStore.persist.clearStorage()
+  useOrdersStore.persist.clearStorage()
+  document.documentElement.classList.remove('dark')
+}
+
+beforeEach(resetBrowserAndStores)
+afterEach(() => {
+  cleanup()
+  resetBrowserAndStores()
+})
